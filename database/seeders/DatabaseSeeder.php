@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\AuthorizedReserver;
 use App\Models\Building;
 use App\Models\Room;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,151 +13,140 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Test Accounts for Demo & Documentation (Section 5.3)
-        $admin = User::create([
-            'name' => 'Cielo Eunnice Macapallag',
-            'email' => 'admin@plmun.edu.ph',
-            'password' => Hash::make('password123'),
-        ]);
-
-        $custodian = User::create([
-            'name' => 'CITCS Lab Custodian',
-            'email' => 'custodian@plmun.edu.ph',
-            'password' => Hash::make('password123'),
-        ]);
-
-        // PLMun Campus Buildings
-        $main = Building::create([
-            'name' => 'PLMun Main Building',
-            'code' => 'MAIN',
-            'floors_count' => 4,
-            'description' => 'Primary academic and administrative hub housing Registrar, Admissions, and lecture rooms.',
-        ]);
-
-        $emerald = Building::create([
-            'name' => 'Emerald Hall',
-            'code' => 'EMRLD',
-            'floors_count' => 3,
-            'description' => 'Academic wing for general education, college departments, and student study zones.',
-        ]);
-
-        $citcs = Building::create([
-            'name' => 'CITCS Tech & Laboratory Wing',
-            'code' => 'CITCS',
-            'floors_count' => 3,
-            'description' => 'Specialized computer laboratories, networking rooms, and IT faculty office.',
-        ]);
-
-        // Sample Rooms across PLMun Buildings
-        $rooms = [
+        // 1. Staff Accounts (Admin & Custodian)
+        User::updateOrCreate(
+            ['email' => 'admin@plmun.edu.ph'],
             [
-                'building_id' => $main->id,
-                'room_number' => 'M-101',
-                'room_name' => 'Office of the University Registrar',
-                'floor_level' => 1,
-                'room_type' => 'Admin Office',
-                'capacity' => 25,
-                'has_projector' => false,
-                'pc_count' => 12,
-                'status' => 'Available',
-                'current_activity' => 'Open for Student Transactions',
-                'updated_by' => $admin->id,
-            ],
+                'name' => 'Cielo Eunnice Macapallag',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'custodian@plmun.edu.ph'],
             [
-                'building_id' => $main->id,
-                'room_number' => 'M-204',
-                'room_name' => 'Lecture Room 204',
-                'floor_level' => 2,
-                'room_type' => 'Classroom',
-                'capacity' => 45,
-                'has_projector' => true,
-                'pc_count' => 0,
-                'status' => 'Occupied',
-                'current_activity' => 'Rizal Life & Works - ACT 2A',
-                'updated_by' => $admin->id,
-            ],
-            [
-                'building_id' => $main->id,
-                'room_number' => 'M-302',
-                'room_name' => 'Lecture Room 302',
-                'floor_level' => 3,
-                'room_type' => 'Classroom',
-                'capacity' => 45,
-                'has_projector' => true,
-                'pc_count' => 0,
-                'status' => 'Available',
-                'current_activity' => 'Open for Student Study',
-                'updated_by' => $custodian->id,
-            ],
-            [
-                'building_id' => $emerald->id,
-                'room_number' => 'E-105',
-                'room_name' => 'Emerald Multimedia Hall',
-                'floor_level' => 1,
-                'room_type' => 'Lecture Hall',
-                'capacity' => 80,
-                'has_projector' => true,
-                'pc_count' => 2,
-                'status' => 'Occupied',
-                'current_activity' => 'CITCS Department Orientation',
-                'updated_by' => $admin->id,
-            ],
-            [
-                'building_id' => $emerald->id,
-                'room_number' => 'E-201',
-                'room_name' => 'Classroom 201',
-                'floor_level' => 2,
-                'room_type' => 'Classroom',
-                'capacity' => 40,
-                'has_projector' => false,
-                'pc_count' => 0,
-                'status' => 'Available',
-                'current_activity' => null,
-                'updated_by' => $custodian->id,
-            ],
+                'name' => 'PLMun Lab Custodian',
+                'password' => Hash::make('password'),
+                'role' => 'custodian',
+            ]
+        );
+
+        // 2. Buildings
+        $citcs = Building::updateOrCreate(
+            ['code' => 'CITCS'],
+            ['name' => 'CITCS Computer Laboratory Building', 'description' => 'College of Information Technology and Computer Studies']
+        );
+
+        $main = Building::updateOrCreate(
+            ['code' => 'MAIN'],
+            ['name' => 'PLMun Main Academic Building', 'description' => 'General Lecture Rooms and Faculty Offices']
+        );
+
+        $emrld = Building::updateOrCreate(
+            ['code' => 'EMRLD'],
+            ['name' => 'Emerald Hall', 'description' => 'Multimedia Rooms and Seminar Halls']
+        );
+
+        // 3. Rooms
+        Room::updateOrCreate(
+            ['room_number' => 'CL-1'],
             [
                 'building_id' => $citcs->id,
-                'room_number' => 'CL-1',
                 'room_name' => 'Computer Laboratory 1 (Web & Software)',
-                'floor_level' => 2,
-                'room_type' => 'Computer Lab',
-                'capacity' => 40,
+                'floor' => '2nd Floor',
+                'capacity' => 45,
+                'computer_count' => 40,
                 'has_projector' => true,
-                'pc_count' => 40,
-                'status' => 'Occupied',
-                'current_activity' => 'WEBTEC2 Laboratory - Sir Dionnel Nava',
-                'updated_by' => $custodian->id,
-            ],
-            [
-                'building_id' => $citcs->id,
-                'room_number' => 'CL-2',
-                'room_name' => 'Computer Laboratory 2 (Database & Systems)',
-                'floor_level' => 2,
-                'room_type' => 'Computer Lab',
-                'capacity' => 35,
-                'has_projector' => true,
-                'pc_count' => 35,
                 'status' => 'Available',
-                'current_activity' => 'Open Lab Hours',
-                'updated_by' => $custodian->id,
-            ],
+            ]
+        );
+
+        Room::updateOrCreate(
+            ['room_number' => 'CL-2'],
             [
                 'building_id' => $citcs->id,
-                'room_number' => 'CL-3',
-                'room_name' => 'Computer Laboratory 3 (Hardware & Networking)',
-                'floor_level' => 3,
-                'room_type' => 'Computer Lab',
-                'capacity' => 30,
+                'room_name' => 'Computer Laboratory 2 (Networking & Hardware)',
+                'floor' => '2nd Floor',
+                'capacity' => 45,
+                'computer_count' => 40,
                 'has_projector' => true,
-                'pc_count' => 30,
-                'status' => 'Maintenance',
-                'current_activity' => 'Network Switch & OS Re-imaging',
-                'updated_by' => $custodian->id,
-            ],
-        ];
+                'status' => 'Available',
+            ]
+        );
 
-        foreach ($rooms as $room) {
-            Room::create($room);
-        }
+        Room::updateOrCreate(
+            ['room_number' => 'M-204'],
+            [
+                'building_id' => $main->id,
+                'room_name' => 'Lecture Room 204',
+                'floor' => '2nd Floor',
+                'capacity' => 50,
+                'computer_count' => 0,
+                'has_projector' => true,
+                'status' => 'Available',
+            ]
+        );
+
+        Room::updateOrCreate(
+            ['room_number' => 'M-301'],
+            [
+                'building_id' => $main->id,
+                'room_name' => 'Lecture Room 301',
+                'floor' => '3rd Floor',
+                'capacity' => 50,
+                'computer_count' => 0,
+                'has_projector' => false,
+                'status' => 'Available',
+            ]
+        );
+
+        Room::updateOrCreate(
+            ['room_number' => 'E-105'],
+            [
+                'building_id' => $emrld->id,
+                'room_name' => 'Emerald Multimedia Hall',
+                'floor' => '1st Floor',
+                'capacity' => 80,
+                'computer_count' => 1,
+                'has_projector' => true,
+                'status' => 'Maintenance',
+                'current_activity' => 'Projector & AC servicing',
+            ]
+        );
+
+        // 4. Authorized Reservers (Professors & Class Reps)
+        AuthorizedReserver::updateOrCreate(
+            ['id_number' => 'FAC-2026-001'],
+            [
+                'full_name' => 'Prof. Maria Santos',
+                'role_title' => 'Professor / Instructor',
+                'section_or_dept' => 'CITCS Faculty',
+                'pin_code' => '8888',
+                'is_active' => true,
+            ]
+        );
+
+        AuthorizedReserver::updateOrCreate(
+            ['id_number' => '2024-00101'],
+            [
+                'full_name' => 'Cielo Eunnice Macapallag',
+                'role_title' => 'Class Representative',
+                'section_or_dept' => 'ACT 2A',
+                'pin_code' => '2026',
+                'is_active' => true,
+            ]
+        );
+
+        AuthorizedReserver::updateOrCreate(
+            ['id_number' => '2024-00102'],
+            [
+                'full_name' => 'Francesca Mae Aminoso',
+                'role_title' => 'Assistant Class Rep',
+                'section_or_dept' => 'ACT 2A',
+                'pin_code' => '1234',
+                'is_active' => true,
+            ]
+        );
     }
 }
