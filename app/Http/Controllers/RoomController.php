@@ -29,6 +29,24 @@ class RoomController extends Controller
         ];
     }
 
+    private function normalizeRoomType(string $roomType): string
+    {
+        $map = [
+            'Computer Laboratory' => 'Computer Lab',
+            'Computer Lab' => 'Computer Lab',
+            'Lecture Room' => 'Classroom',
+            'Classroom' => 'Classroom',
+            'Lecture Hall' => 'Lecture Hall',
+            'Multimedia Hall' => 'Lecture Hall',
+            'Lecture Hall / Multimedia Hall' => 'Lecture Hall',
+            'Auditorium' => 'Auditorium',
+            'Office' => 'Office',
+            'Faculty / Department Office' => 'Office',
+        ];
+
+        return $map[$roomType] ?? 'Classroom';
+    }
+
     public function directory(Request $request)
     {
         Room::syncRealTimeSchedules();
@@ -158,6 +176,8 @@ class RoomController extends Controller
             'end_time.after' => 'End time must be later than the start time.',
         ]);
 
+        $validated['room_type'] = $this->normalizeRoomType($validated['room_type']);
+
         if ($validated['status'] === 'Available') {
             $validated['start_time'] = null;
             $validated['end_time'] = null;
@@ -222,6 +242,8 @@ class RoomController extends Controller
             'room_number.unique' => 'This room number already exists in the selected campus building.',
             'end_time.after' => 'End time must be later than the start time.',
         ]);
+
+        $validated['room_type'] = $this->normalizeRoomType($validated['room_type']);
 
         if ($validated['status'] === 'Available') {
             $validated['start_time'] = null;
