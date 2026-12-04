@@ -23,7 +23,9 @@ RUN cp .env.example .env \
 
 EXPOSE 10000
 
-CMD php artisan key:generate --force \
+CMD php artisan config:clear \
+    && php artisan route:clear \
+    && php artisan view:clear \
     && php artisan migrate --force \
     && php artisan db:seed --force \
     && php artisan serve --host=0.0.0.0 --port=10000
