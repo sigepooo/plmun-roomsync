@@ -54,7 +54,6 @@ class DatabaseSeeder extends Seeder
             [
                 'building_id' => $citcs->id,
                 'room_name' => 'Computer Laboratory 1 (Web & Software)',
-                'floor' => '2nd Floor',
                 'capacity' => 45,
                 'computer_count' => 40,
                 'has_projector' => true,
@@ -67,7 +66,6 @@ class DatabaseSeeder extends Seeder
             [
                 'building_id' => $citcs->id,
                 'room_name' => 'Computer Laboratory 2 (Networking & Hardware)',
-                'floor' => '2nd Floor',
                 'capacity' => 45,
                 'computer_count' => 40,
                 'has_projector' => true,
@@ -80,7 +78,6 @@ class DatabaseSeeder extends Seeder
             [
                 'building_id' => $main->id,
                 'room_name' => 'Lecture Room 204',
-                'floor' => '2nd Floor',
                 'capacity' => 50,
                 'computer_count' => 0,
                 'has_projector' => true,
@@ -93,7 +90,6 @@ class DatabaseSeeder extends Seeder
             [
                 'building_id' => $main->id,
                 'room_name' => 'Lecture Room 301',
-                'floor' => '3rd Floor',
                 'capacity' => 50,
                 'computer_count' => 0,
                 'has_projector' => false,
@@ -106,7 +102,6 @@ class DatabaseSeeder extends Seeder
             [
                 'building_id' => $emrld->id,
                 'room_name' => 'Emerald Multimedia Hall',
-                'floor' => '1st Floor',
                 'capacity' => 80,
                 'computer_count' => 1,
                 'has_projector' => true,
