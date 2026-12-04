@@ -13,10 +13,13 @@ RUN composer install --no-dev --optimize-autoloader
 RUN npm install && npm run build
 
 RUN cp .env.example .env \
+    && sed -i 's|^APP_KEY=.*|APP_KEY=base64:dGVzdGtleWZvcnJlbW90ZWxhcmF2ZWxhcHAxMjM0NTY=|g' .env \
     && mkdir -p database \
     && touch database/database.sqlite \
     && chmod -R 775 storage bootstrap/cache database
 
 EXPOSE 10000
 
-CMD sh -c 'APP_KEY=base64:dGVzdGtleWZvcnJlbW90ZWxhcmF2ZWxhcHAxMjM0NTY= php artisan migrate --force && APP_KEY=base64:dGVzdGtleWZvcnJlbW90ZWxhcmF2ZWxhcHAxMjM0NTY= php artisan db:seed --force && APP_KEY=base64:dGVzdGtleWZvcnJlbW90ZWxhcmF2ZWxhcHAxMjM0NTY= php artisan serve --host=0.0.0.0 --port=10000'
+CMD php artisan migrate --force \
+    && php artisan db:seed --force \
+    && php artisan serve --host=0.0.0.0 --port=10000
